@@ -475,8 +475,8 @@ export default function Home() {
                     Pasos reales, uno o dos teatrales que siempre pasan y el resto de rechazo.
                   </p>
                   <div className="panel">
-                    {/* held still (it plays while the pointer is on the card): the hub below is the group's loop */}
-                    <div className="dg" data-diagram="" data-dg-still="">
+                    {/* this row's one loop (the checklist beside it holds still); the hub loops on the next screen */}
+                    <div className="dg" data-diagram="">
                       <script type="application/json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LANES_DIAGRAM) }} />
                     </div>
                   </div>

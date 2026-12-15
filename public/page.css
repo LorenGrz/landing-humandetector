@@ -81,6 +81,8 @@
 .hd-note--verdict h5 { font-size: 16px; }
 .hd-note--verdict .hd-note__line { font-size: 16px; padding: 12px 0; }
 @media (max-width: 1023px) { .hd-verdict { margin-top: var(--s-6); } }
+/* a phone stacks the statement, the figures and the card: two screens, the card taking what is left */
+@media (max-width: 639px) { #veredicto { --hm: 2; } .hd-verdict { min-height: 240px; } }
 
 /* ---- #stack: the tools as real icons in one mosaic (integrations-grid, the big grid), on the .wrap's lines */
 .hd-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
