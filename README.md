@@ -9,8 +9,8 @@ No tiene servidor ni llamadas a API propias; solo enlaza a la app real y al repo
 ## Stack
 
 - Next.js 16 (App Router, `output: 'export'`)
-- Tailwind CSS
 - TypeScript
+- Diseño con [taste-skill](https://github.com/Leonxlnx/taste-skill) (su kit en `public/assets/`; ver "Diseño" en `AGENTS.md`)
 
 ## Desarrollo local
 

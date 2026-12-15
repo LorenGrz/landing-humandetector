@@ -23,7 +23,71 @@ Repo hermano del mismo patrón (landing estática + app aparte): también hay
 `landing-booklibre`, `landing-frauddetector`, `landing-prioria`,
 `landing-serverlessscanner`, `landing-studyquest`.
 
+## Diseño (taste-skill, 2026-12-15)
+
+Rediseño completo con la skill `design-taste-frontend` (tasteskill 2.5),
+rama `feat/taste-redesign`. Se mantienen la marca (nombre, logo de huella
+`fingerprint` y colores: fondo `#0a0a0a`, superficie `#141414`, tinta
+`#f2f2f2`, verde `#00ff66`, gris `#8a8a8a`), la captura `public/verify.png`,
+los hechos del copy y los links (repo de GitHub y el mail).
+
+- **Kind:** software (`data-type`, `page-type` y `site-kind` = software).
+- **Deal:** hero `collage` (la captura real cortada por el marco sobre el
+  fondo `sage`, con una tarjeta que hace loop con los pasos 01 a 03), nav
+  `nav-mega` (un menú chico de columnas), close `close-type`, footer
+  `footer-dark`, ritmo `space`, botones `solid`, tipografía `urbanist`
+  (Urbanist + DM Mono), radio `soft`, sin efecto shader. Paleta: los colores
+  de la marca vía `start.mjs brand` (no se repartió paleta). El momento es
+  `counter-rolls` en la fila de cifras de `#veredicto` (10 pasos, 1/5, 0
+  frames). La marca `stack` que salió en el reparto se reemplazó por el logo
+  propio.
+- **Secciones:** hero, `#sesion` (app-frame: los 10 pasos en `window` y los
+  mensajes del WebSocket en `terminal-run`), `#funciona` (2x2 en dos
+  pantallas: `checklist` de gestos, diagrama `lanes` del plan, `notify` sin
+  base de datos, diagrama `hub` del contenedor en AWS), `#veredicto`
+  (statement + cifras), `#stack` (mosaico de íconos reales) y
+  `footer.closing`. En el teléfono hay `nav.actionbar` con la acción
+  principal ("Ver el código", al repo).
+- **Cómo está armado:** el markup vive en `app/page.tsx` con las clases del
+  kit; el kit está copiado **sin cambios** en `public/assets/` y se carga como
+  archivos sueltos (nunca bundleado: el gate compara cada archivo con el de la
+  skill y falla si difiere). Los estilos van como `<link>` en `app/layout.tsx`;
+  los scripts del kit los agrega `components/KitScripts.tsx` **después** de la
+  hidratación de React (si corrieran antes, React encontraría otro DOM y lo
+  re-renderizaría, perdiendo lo que hizo el kit). El CSS propio y el `:root`
+  impreso por `start.mjs brand` están en `public/page.css`. Las rutas son
+  relativas (`assets/...`, `verify.png`): el export es una sola página en la
+  raíz del sitio, así que resuelven bajo el `basePath` de GitHub Pages y en
+  local. Tailwind se quitó (era un segundo sistema de estilos y su preflight
+  pisaba al kit).
+- **Íconos:** reales, de `icons.mjs` de la skill, en `public/assets/icons/`
+  (procedencia en `icons-credits.json`). Si se nombra un ícono nuevo en la
+  página (un `data-icon` o un nodo de diagrama), correr el scan de abajo.
+- **Copy:** reescrito con `copy.md`/`copy-voice.md` de la skill, mismos
+  hechos; no se agrega nada que no estuviera en la landing. El mail se enlaza
+  ("Escribime por mail") pero no se imprime (regla de la skill).
+
+### Volver a correr el gate
+
+Node 22 (como el CI) y Chrome/Edge. Desde la raíz del repo, con
+`S=~/.claude/skills/design-taste-frontend`:
+
+```bash
+npm run build                                   # siempre antes del gate: chequea el export
+node $S/scripts/icons.mjs scan out/index.html --out public/assets/icons --colour   # si cambió algún ícono, y rebuild
+node $S/scripts/copy-lint.mjs out/index.html --kind software
+node $S/scripts/gate.mjs --start out/index.html --root out --kind software \
+  --category "verificador de humanidad satírico con detección de gestos por cámara" --primary "Ver el código"
+node $S/scripts/gate.mjs out/index.html         # hasta GATE: PASS (3 rondas)
+```
+
+`.taste-skill/` (estado del gate, historiales del reparto, perfiles de
+Chrome) y `shots/` no se commitean (`.gitignore`). Un FAIL que se juzgue
+falso va a `.taste-skill/waivers.json` con su motivo.
+
 ## Última revisión
+
+2026-12-15 — rediseño con taste-skill (sección "Diseño"); se quitó Tailwind.
 
 2026-09-04 — primera vez que se documenta en CLAUDE.md. De paso se agregó
 `*.tsbuildinfo` al `.gitignore`.
