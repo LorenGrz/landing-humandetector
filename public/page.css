@@ -1,0 +1,95 @@
+/* HumanDetector landing: the palette and the page CSS (taste-skill 2.5).
+   The :root block is exactly what `start.mjs brand` printed for the brand's own colours
+   (bg #0a0a0a, surface #141414, ink #f2f2f2, accent #00ff66, muted #8a8a8a; type urbanist; radius soft).
+   Everything after it sits inside a visual or sets a card group's --p-h, as the skill allows. */
+:root {
+  --p-bg: #0a0a0a; --p-surface: #141414; --p-ink: #f2f2f2; --p-muted: #8a8a8a;
+  --p-accent: #00ff66; --p-accent-ink: #0a0a0a; --p-action: #00ff66; --p-action-ink: #0a0a0a;
+  --p-inv-bg: #f2f2f2; --p-inv-surface: #dfdfdf; --p-inv-ink: #0a0a0a; --p-inv-muted: #575757;
+  --p-inv-accent: #0a0a0a; --p-inv-accent-ink: #f2f2f2; --p-inv-action: #0a0a0a; --p-inv-action-ink: #f2f2f2;
+  --font-display: "Urbanist", system-ui, sans-serif;
+  --font-text: "Urbanist", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+
+/* the brand's fingerprint beside the name, always in the brand green */
+.nav__logo .brand-mark { color: var(--p-accent); }
+
+/* ---- hero (collage): the art frame on the lit sage ground, one soft light, no grain */
+.hero__art {
+  background:
+    radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
+    radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
+    var(--ground-bg);
+}
+/* the app's own screen as the main window, cut by the frame's right and bottom edges */
+.hero__art > .hd-shot { height: calc(100% - var(--s-8) + var(--ly-cut)); overflow: hidden; border-radius: 12px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .14), 0 24px 60px -24px rgb(0 0 0 / .55); background: #0a0a0a; }
+.hd-shot > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+@media (max-width: 1023px) { .hero__art > .hd-shot { height: calc(100% - var(--s-6) + var(--ly-cut)); } }
+@media (max-width: 639px) { .hero__art > .hd-shot { height: calc(100% - var(--s-4) + var(--ly-cut)); } }
+/* the small card over the window's lower left: the session's first three steps, the third rejected */
+.hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
+.hd-note { background: #fff; color: #16181a; border-radius: 12px; padding: 14px 16px; font: 400 14px/1.4 var(--font-text);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .07), 0 18px 44px -20px rgb(0 0 0 / .45); }
+.hd-note h5 { margin: 0 0 4px; font: 500 14px/1.3 var(--font-text); }
+.hd-note__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.hd-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .06); }
+.hd-note__line:first-of-type { border-top: 0; }
+.hd-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e7f4ec; color: #17673f; font-style: normal; font-size: 13px; font-weight: 500; }
+.hd-note__line i.warn { background: #fbe6e3; color: #a3271b; }
+.hd-note__line b { font-weight: 500; color: #16181a; margin-right: 4px; }
+.hd-chip { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.hd-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.hd-chip--out { background: #fbe6e3; color: #a3271b; }
+.hero__proof { font-size: var(--t-small); color: var(--muted); }
+
+/* ---- #sesion: the app frame (sections-library.md, app-frame: the whole recipe) */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+
+/* ---- #funciona: one panel height for the four cards (a phone stacks them into the two screens) */
+#funciona .panel { --p-h: 336px; }
+@media (min-width: 1024px) and (max-width: 1279px) { #funciona .panel { --p-h: 264px; } }
+@media (max-width: 639px) { #funciona .panel { --p-h: 160px; } }
+
+/* ---- #veredicto: the statement and its figures (the counter-rolls moment) beside the verdict card,
+   which shows the two conditions a session has to meet, on the lit ground */
+.hd-stats { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+.hd-verdict { min-height: 360px; }
+.hd-note--verdict { width: min(100%, 400px); padding: 20px 24px; font-size: 16px; }
+.hd-note--verdict h5 { font-size: 16px; }
+.hd-note--verdict .hd-note__line { font-size: 16px; padding: 12px 0; }
+@media (max-width: 1023px) { .hd-verdict { margin-top: var(--s-6); } }
+/* a phone stacks the statement, the figures and the card: two screens, the card taking what is left */
+@media (max-width: 639px) { #veredicto { --hm: 2; } .hd-verdict { min-height: 240px; } }
+
+/* ---- #stack: the tools as real icons in one mosaic (integrations-grid, the big grid), on the .wrap's lines */
+.hd-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hd-tools > .ic-cell { justify-items: start; align-content: space-between; padding: var(--s-5); }
+@media (max-width: 639px) {
+  .hd-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hd-tools > .ic-cell { padding: var(--s-3); gap: var(--s-2); }
+  .hd-tools .ic-tile--56 { --tile: 40px; }
+  .hd-tools .ic-cell__name { font-size: var(--t-small); }
+}
