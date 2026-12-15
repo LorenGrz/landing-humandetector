@@ -619,6 +619,7 @@ export default function Home() {
                       alt=""
                       width={40}
                       height={40}
+                      loading="lazy"
                     />
                   </span>
                   <span className="ic-cell__name">{t.name}</span>
