@@ -33,21 +33,28 @@ los hechos del copy y los links (repo de GitHub y el mail).
 
 - **Kind:** software (`data-type`, `page-type` y `site-kind` = software).
 - **Deal:** hero `collage` (la captura real cortada por el marco sobre el
-  fondo `sage`, con una tarjeta que hace loop con los pasos 01 a 03), nav
-  `nav-mega` (un menú chico de columnas), close `close-type`, footer
+  fondo `sage`), nav `nav-mega` (un menú chico de columnas), close `close-type`, footer
   `footer-dark`, ritmo `space`, botones `solid`, tipografía `urbanist`
   (Urbanist + DM Mono), radio `soft`, sin efecto shader. Paleta: los colores
   de la marca vía `start.mjs brand` (no se repartió paleta). El momento es
   `counter-rolls` en la fila de cifras de `#veredicto` (10 pasos, 1/5, 0
   frames). La marca `stack` que salió en el reparto se reemplazó por el logo
   propio.
-- **Secciones:** hero, `#sesion` (app-frame: los 10 pasos en `window` y los
-  mensajes del WebSocket en `terminal-run`), `#funciona` (2x2 en dos
-  pantallas: `checklist` de gestos, diagrama `lanes` del plan, `notify` sin
-  base de datos, diagrama `hub` del contenedor en AWS), `#veredicto`
-  (statement + cifras), `#stack` (mosaico de íconos reales) y
-  `footer.closing`. En el teléfono hay `nav.actionbar` con la acción
-  principal ("Ver el código", al repo).
+- **Secciones:** hero, `#funciona` (una fila: diagrama `lanes` del plan de
+  10 pasos, que es el loop, y diagrama `hub` del contenedor en AWS, quieto con
+  `data-dg-still`), `#veredicto` (statement + cifras), `#stack` (mosaico de
+  íconos reales) y `footer.closing`. En el teléfono hay `nav.actionbar` con la
+  acción principal ("Ver el código", al repo).
+- **Solo contenido real (2026-12-16):** la página no lleva maquetas de la UI
+  de la app (fragmentos `data-ui` del kit, ventanas o tarjetas inventadas) ni
+  datos que el código de `LorenGrz/HumanDetector` no respalde. La única
+  captura es `public/verify.png`: pantalla real de la app en el paso 1 ("Abrí
+  la boca"), que ya estaba en el repo. La app no está online
+  (`lorengrz.github.io/HumanDetector/` da 404), así que no hay otras capturas.
+  Los dos diagramas solo nombran el flujo y el stack reales (`challenge.py`,
+  `backend/deploy/`). Pendiente: `public/share.jpg` (la `og:image`) es una
+  captura de la landing vieja y todavía muestra la tarjeta de pasos del hero;
+  hay que regenerarla desde un build.
 - **Cómo está armado:** el markup vive en `app/page.tsx` con las clases del
   kit; el kit está copiado **sin cambios** en `public/assets/` y se carga como
   archivos sueltos (nunca bundleado: el gate compara cada archivo con el de la
@@ -86,6 +93,11 @@ Chrome) y `shots/` no se commitean (`.gitignore`). Un FAIL que se juzgue
 falso va a `.taste-skill/waivers.json` con su motivo.
 
 ## Última revisión
+
+2026-12-16 — solo contenido real: se quitaron la tarjeta de pasos del hero,
+la sección `#sesion` (ventana y terminal simuladas), el checklist y las
+notificaciones de `#funciona` y la tarjeta de veredicto; se corrigió dónde
+corre MediaPipe (backend) y lo de EC2.
 
 2026-12-15 — rediseño con taste-skill (sección "Diseño"); se quitó Tailwind.
 

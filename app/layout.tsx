@@ -29,10 +29,6 @@ const KIT_STYLES = [
   'assets/layout/layout.css',
   'assets/icons/icon.css',
   'assets/ui/base.css',
-  'assets/ui/window/fragment.css',
-  'assets/ui/terminal-run/fragment.css',
-  'assets/ui/checklist/fragment.css',
-  'assets/ui/notify/fragment.css',
   'assets/diagrams/diagram.css',
 ] as const;
 

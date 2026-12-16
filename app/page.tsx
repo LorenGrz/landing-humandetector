@@ -1,5 +1,4 @@
-import type { CSSProperties } from 'react';
-import Logo, { FingerprintMark } from '../components/Logo';
+import Logo from '../components/Logo';
 
 /*
   type: software (site-kind software, page type software)
@@ -8,15 +7,12 @@ import Logo, { FingerprintMark } from '../components/Logo';
         ground sage (lit ground of the hero frame), palette: the brand's own colours (start.mjs brand),
         type urbanist (Urbanist + DM Mono), radius soft, effect none
   moments: counter-rolls (the figures row of #veredicto)
-  sections: hero, #sesion (app-frame), #funciona (features 2x2, two screens), #veredicto (statement),
+  sections: hero, #funciona (features, one row of two diagrams), #veredicto (statement),
             #stack (integrations grid), footer.closing
 */
 
 const REPO = 'https://github.com/LorenGrz/HumanDetector';
 const MAIN_ACTION = 'Ver el código';
-
-// CSS custom properties in a style prop.
-const cssVars = (vars: Record<string, string | number>) => vars as CSSProperties;
 
 function Arrow() {
   return (
@@ -26,38 +22,6 @@ function Arrow() {
     </svg>
   );
 }
-
-function Check() {
-  return (
-    <svg viewBox="0 0 16 16">
-      <path d="m4.5 8.2 2.3 2.3 4.7-5" />
-    </svg>
-  );
-}
-
-function Tick({ className }: { className: string }) {
-  return (
-    <svg className={className} viewBox="0 0 16 16" aria-hidden="true">
-      <path d="m3.5 8.4 2.8 2.8 6.2-6.4" />
-    </svg>
-  );
-}
-
-// The ten steps of one session, as the app plans them: a few real ones, one theatrical step that always
-// passes, the rest rejection. Rows still "En cola" are the ones the window's loop works through.
-type Step = { n: string; ask: string; kind: string; status: string; done: boolean };
-const STEPS: Step[] = [
-  { n: '01', ask: 'Abrí la boca', kind: 'real', status: 'Aprobado', done: true },
-  { n: '02', ask: 'Parpadeá', kind: 'real', status: 'Aprobado', done: true },
-  { n: '03', ask: 'Girá la cabeza', kind: 'teatral', status: 'Aprobado', done: true },
-  { n: '04', ask: 'Inclinala a un lado', kind: 'real', status: 'En cola', done: false },
-  { n: '05', ask: 'Pedido imposible', kind: 'rechazo', status: 'En cola', done: false },
-  { n: '06', ask: 'Pedido imposible', kind: 'rechazo', status: 'En cola', done: false },
-  { n: '07', ask: 'Pedido imposible', kind: 'rechazo', status: 'En cola', done: false },
-  { n: '08', ask: 'Pedido imposible', kind: 'rechazo', status: 'En cola', done: false },
-  { n: '09', ask: 'Pedido imposible', kind: 'rechazo', status: 'En cola', done: false },
-  { n: '10', ask: 'Pedido imposible', kind: 'rechazo', status: 'En cola', done: false },
-];
 
 const LANES_DIAGRAM = {
   layout: 'lanes',
@@ -73,7 +37,7 @@ const LANES_DIAGRAM = {
 
 const HUB_DIAGRAM = {
   layout: 'hub',
-  alt: 'El backend corre en un contenedor Docker con Caddy y TLS de Let’s Encrypt; la imagen se arma en AWS CodeBuild, se publica en ECR y corrió en EC2.',
+  alt: 'El backend se empaqueta en un contenedor Docker con Caddy y TLS de Let’s Encrypt; la imagen se arma en AWS CodeBuild, se publica en ECR y corre en EC2.',
   center: { label: 'Backend', icon: 'ui:server' },
   spokes: [
     { label: 'Docker', icon: 'docker' },
@@ -114,7 +78,7 @@ export default function Home() {
           <Logo />
           <nav className="nav__links" aria-label="Principal">
             <div className="nav__item">
-              <a className="nav__link" href="#sesion">
+              <a className="nav__link" href="#funciona">
                 Sesión{' '}
                 <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
                   <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -124,7 +88,7 @@ export default function Home() {
                 <div className="wrap grid">
                   <div className="menu-col span-3">
                     <p className="t-label">La sesión</p>
-                    <a href="#sesion">
+                    <a href="#funciona">
                       Los 10 pasos<span>Reales, teatrales y rechazo</span>
                     </a>
                     <a href="#veredicto">
@@ -133,9 +97,6 @@ export default function Home() {
                   </div>
                   <div className="menu-col span-3">
                     <p className="t-label">Por dentro</p>
-                    <a href="#funciona">
-                      Funciones<span>Gestos, plan, memoria, AWS</span>
-                    </a>
                     <a href="#stack">
                       Stack<span>Next.js, FastAPI, MediaPipe</span>
                     </a>
@@ -187,8 +148,8 @@ export default function Home() {
                     {MAIN_ACTION}
                     <Arrow />
                   </a>
-                  <a className="btn btn--secondary" href="#sesion">
-                    Ver una sesión
+                  <a className="btn btn--secondary" href="#funciona">
+                    Cómo funciona
                   </a>
                 </div>
                 <p className="hero__proof">La app no está desplegada: el código completo está en GitHub.</p>
@@ -196,347 +157,40 @@ export default function Home() {
               <div
                 className="hero__art span-6 start-7"
                 role="img"
-                aria-label="Pantalla de verificación de HumanDetector en el paso 1 de 10, con la instrucción “Abrí la boca”, la cámara y el log de sospechas; al lado, los tres primeros pasos de la sesión y el tercero rechazado"
+                aria-label="Pantalla de verificación de HumanDetector en el paso 1 de 10, con la instrucción “Abrí la boca” y el recuadro de la cámara"
               >
                 <div className="ly-piece ly-piece--main hd-shot" aria-hidden="true">
                   <img src="verify.png" alt="" width={907} height={917} fetchPriority="high" />
                 </div>
-                <div className="ly-piece ly-piece--note hd-note" aria-hidden="true" data-ly-steps="700">
-                  <div className="hd-note__row">
-                    <h5>Sesión en curso</h5>
-                    <span className="hd-chip hd-chip--out" data-step="" data-step-at="3">
-                      Rechazado
-                    </span>
-                  </div>
-                  <div className="hd-note__line" data-step="">
-                    <i>✓</i>
-                    <span>
-                      <b>Paso 01</b> Abrí la boca
-                    </span>
-                  </div>
-                  <div className="hd-note__line" data-step="">
-                    <i>✓</i>
-                    <span>
-                      <b>Paso 02</b> Parpadeá
-                    </span>
-                  </div>
-                  <div className="hd-note__line" data-step="">
-                    <i className="warn">!</i>
-                    <span>
-                      <b>Paso 03</b> Girá la cabeza
-                    </span>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="section" id="sesion" aria-labelledby="sesion-h">
+        <section className="section" id="funciona" aria-labelledby="funciona-h">
           <div className="wrap">
-            <div className="grid grid--top">
-              <h2 id="sesion-h" className="span-5">
-                Una sesión de 10 pasos, en vivo
-              </h2>
-              <div className="span-6 start-7 stack-4">
-                <p>
-                  Todo pasa por un WebSocket: el navegador manda frames JPEG y recibe la instrucción, el veredicto,
-                  la malla facial y el log de sospechas. Sin REST, sin polling.
-                </p>
-                <a className="link" href="#funciona">
-                  Ver cómo detecta los gestos
-                </a>
-              </div>
-            </div>
-            <div
-              className="ui app fill"
-              role="img"
-              aria-label="La sesión en una ventana: los 10 pasos con su estado a la izquierda y, a la derecha, los mensajes del WebSocket hasta el rechazo del paso 4"
-              data-ui-pause-host=""
-            >
-              <div className="app__pane app__pane--list">
-                <div className="ui ui-panel ui-win" data-ui="window" data-open="En cola" data-work="Analizando" data-done="Rechazado">
-                  <div className="ui-win__bar">
-                    <span className="ui-dots" aria-hidden="true">
-                      <i></i>
-                      <i></i>
-                      <i></i>
-                    </span>
-                    <span className="ui-win__crumb">
-                      <FingerprintMark className="ui-brand" />
-                      HumanDetector <i>/</i> <b>Sesión</b>
-                    </span>
-                    <span className="ui-spacer"></span>
-                  </div>
-                  <div className="ui-win__body">
-                    <nav className="ui-win__side" aria-hidden="true">
-                      <span className="ui-win__nav is-on">
-                        <svg className="ui-icon" viewBox="0 0 16 16">
-                          <path d="M3 3.5h10M3 8h10M3 12.5h10" />
-                        </svg>
-                        Pasos<em>10</em>
-                      </span>
-                      <span className="ui-win__nav">
-                        <svg className="ui-icon" viewBox="0 0 16 16">
-                          <rect x="2" y="4" width="9" height="8" rx="1.5" />
-                          <path d="m11 7 3-2v6l-3-2" />
-                        </svg>
-                        Cámara
-                      </span>
-                      <span className="ui-win__nav">
-                        <svg className="ui-icon" viewBox="0 0 16 16">
-                          <circle cx="8" cy="8" r="5.5" />
-                          <path d="M8 2.5v11M2.5 8h11" />
-                        </svg>
-                        Malla
-                      </span>
-                      <span className="ui-win__nav">
-                        <svg className="ui-icon" viewBox="0 0 16 16">
-                          <path d="M4 2.5h5l3 3v8H4z" />
-                          <path d="M9 2.5v3h3" />
-                        </svg>
-                        Log
-                      </span>
-                    </nav>
-                    <div className="ui-win__main">
-                      <div className="ui-win__cols" aria-hidden="true">
-                        <span>Paso</span>
-                        <span>Pedido</span>
-                        <span>Estado</span>
-                        <span>Tipo</span>
-                      </div>
-                      <ul className="ui-win__rows">
-                        {STEPS.map((s) => (
-                          <li className="ui-win__row" data-row="" key={s.n}>
-                            <span className="ui-avatar" data-tone={s.done ? '1' : s.kind === 'rechazo' ? '2' : '4'}>
-                              {s.n}
-                            </span>
-                            <span className="ui-win__who">Paso {s.n}</span>
-                            <span className="ui-win__sub">{s.ask}</span>
-                            <span className={s.done ? 'ui-win__st is-done' : 'ui-win__st'} data-st="">
-                              {s.status}
-                            </span>
-                            <span className="ui-win__age">{s.kind}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="app__pane app__pane--open" data-ui-loop="">
-                <div className="ui ui-panel ui-term" data-ui="terminal-run">
-                  <div className="ui-term__head">
-                    <span className="ui-dots" aria-hidden="true">
-                      <i></i>
-                      <i></i>
-                      <i></i>
-                    </span>
-                    <span className="ui-term__title">Log de sospechas</span>
-                    <span className="ui-meta">WebSocket</span>
-                    <span className="ui-spacer"></span>
-                  </div>
-                  <div className="ui-term__screen" data-term-screen="">
-                    <div className="ui-term__track" data-term-track="">
-                      <div className="ui-term__ln ui-term__cmd">
-                        <span className="ui-term__cwd">
-                          ~/<span className="ui-term__up">sesion/</span>paso-04
-                        </span>
-                        <span className="ui-term__sig">›</span>
-                        <span className="ui-term__typed" data-term-cmd="">
-                          Inclinala a un lado
-                        </span>
-                      </div>
-                      <div className="ui-term__ln ui-term__meter" data-term-out="" data-term-meter="">
-                        <span className="ui-term__bar" style={cssVars({ '--p': 1 })}>
-                          <i></i>
-                        </span>
-                        <span className="ui-term__count" data-term-count="">
-                          4 de 4 mensajes
-                        </span>
-                      </div>
-                      <div className="ui-term__ln ui-term__log" data-term-out="" data-term-step="">
-                        <Tick className="ui-term__tick" />
-                        <span className="ui-term__path">frame JPEG</span>
-                        <span className="ui-term__n">al backend</span>
-                      </div>
-                      <div className="ui-term__ln ui-term__log" data-term-out="" data-term-step="">
-                        <Tick className="ui-term__tick" />
-                        <span className="ui-term__path">malla facial</span>
-                        <span className="ui-term__n">en vivo</span>
-                      </div>
-                      <div className="ui-term__ln ui-term__log" data-term-out="" data-term-step="">
-                        <Tick className="ui-term__tick" />
-                        <span className="ui-term__path">inclinación medida</span>
-                        <span className="ui-term__n">MediaPipe</span>
-                      </div>
-                      <div className="ui-term__ln ui-term__log" data-term-out="" data-term-step="">
-                        <Tick className="ui-term__tick" />
-                        <span className="ui-term__path">sospecha registrada</span>
-                        <span className="ui-term__n">log</span>
-                      </div>
-                      <div className="ui-term__ln ui-term__gap" data-term-out="" aria-hidden="true"></div>
-                      <div className="ui-term__ln ui-term__sum" data-term-out="">
-                        <span className="ui-term__key">Paso</span>
-                        <span className="ui-term__val">04 de 10</span>
-                      </div>
-                      <div className="ui-term__ln ui-term__sum" data-term-out="">
-                        <span className="ui-term__key">Umbral</span>
-                        <span className="ui-term__val">no superado</span>
-                      </div>
-                      <div className="ui-term__ln ui-term__done" data-term-out="" data-term-done="">
-                        <span className="ui-term__ok">
-                          <svg viewBox="0 0 16 16" aria-hidden="true">
-                            <path d="m4.5 8.3 2.4 2.4 4.6-5" />
-                          </svg>
-                        </span>
-                        <b>Rechazado</b>
-                        <span className="ui-term__dim">sin explicación</span>
-                      </div>
-                      <div className="ui-term__ln ui-term__cmd" data-term-next="">
-                        <span className="ui-term__cwd">
-                          ~/<span className="ui-term__up">sesion/</span>paso-05
-                        </span>
-                        <span className="ui-term__sig">›</span>
-                        <span className="ui-term__typed"></span>
-                        <i className="ui-term__caret" aria-hidden="true"></i>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="section g2" id="funciona" aria-labelledby="funciona-h">
-          <div className="wrap">
-            <div className="group">
-              <div className="section-head">
-                <h2 id="funciona-h">
-                  Cómo funciona HumanDetector
-                </h2>
-              </div>
-              <div className="grid">
-                <article className="card card--row card--open m-nolift span-6">
-                  <h3>Detecta gestos reales</h3>
-                  <p>
-                    MediaPipe Face Landmarker lee parpadeo, giro, inclinación y boca en el navegador. Nada está
-                    scripteado.
-                  </p>
-                  <div className="panel">
-                    <div className="stage stage--fade-b">
-                      <div className="at-rise fit" style={cssVars({ '--fit-max': '340px', '--ax': 'max(24px, 50% - 170px)', '--ay': '40px', '--ay-sm': '24px' })}>
-                        <div className="ui ui-panel ui-checks" data-ui="checklist">
-                          <div className="ui-checks__head">
-                            <div className="ui-title">Gestos detectados</div>
-                            <span className="ui-spacer"></span>
-                            <div className="ui-meta" data-checks-count="">
-                              2 de 4
-                            </div>
-                          </div>
-                          <div className="ui-checks__bar">
-                            <i data-checks-bar="" style={cssVars({ '--k': 0.5 })}></i>
-                          </div>
-                          <ul className="ui-checks__list">
-                            <li className="ui-check is-done">
-                              <span className="ui-check__box">
-                                <Check />
-                              </span>
-                              <span className="ui-check__label">Parpadeo</span>
-                            </li>
-                            <li className="ui-check is-done">
-                              <span className="ui-check__box">
-                                <Check />
-                              </span>
-                              <span className="ui-check__label">Apertura de boca</span>
-                            </li>
-                            <li className="ui-check">
-                              <span className="ui-check__box">
-                                <Check />
-                              </span>
-                              <span className="ui-check__label">Giro de cabeza</span>
-                            </li>
-                            <li className="ui-check">
-                              <span className="ui-check__box">
-                                <Check />
-                              </span>
-                              <span className="ui-check__label">Inclinación</span>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-                <article className="card card--row card--open m-nolift span-6">
-                  <h3>Sortea un plan de 10 pasos</h3>
-                  <p>
-                    Pasos reales, uno o dos teatrales que siempre pasan y el resto de rechazo.
-                  </p>
-                  <div className="panel">
-                    {/* this row's one loop (the checklist beside it holds still); the hub loops on the next screen */}
-                    <div className="dg" data-diagram="">
-                      <script type="application/json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LANES_DIAGRAM) }} />
-                    </div>
-                  </div>
-                </article>
-              </div>
+            <div className="section-head">
+              <h2 id="funciona-h">Cómo funciona HumanDetector</h2>
             </div>
             <div className="grid">
               <article className="card card--row card--open m-nolift span-6">
-                <h3>No guarda nada de tu cámara</h3>
+                <h3>Sortea un plan de 10 pasos</h3>
                 <p>
-                  El estado vive en memoria, por conexión: cerrás la pestaña y no queda ni un frame ni un log.
+                  Tres gestos reales que MediaPipe mide en el backend, uno o dos teatrales que siempre pasan y el resto
+                  contrarreloj, cada vez con menos tiempo.
                 </p>
                 <div className="panel">
-                  <div className="stage stage--fade-b">
-                    <div className="at-rise fit" style={cssVars({ '--fit-max': '380px', '--ax': '32px', '--ay': 'calc(100% - 180px)', '--ay-sm': 'calc(100% - 180px)' })}>
-                      <div className="ui ui-notify" data-ui="notify">
-                        <ul className="ui-notify__list" data-notify-list="">
-                          <li className="ui-note">
-                            <span className="ui-note__ico">
-                              <Tick className="ui-icon" />
-                            </span>
-                            <span className="ui-note__text">
-                              <span className="ui-note__title">
-                                Conexión cerrada<time>ahora</time>
-                              </span>
-                              <span className="ui-note__body">Estado de la sesión borrado de memoria</span>
-                            </span>
-                          </li>
-                          <li className="ui-note">
-                            <span className="ui-note__ico">
-                              <Tick className="ui-icon" />
-                            </span>
-                            <span className="ui-note__text">
-                              <span className="ui-note__title">0 frames en disco</span>
-                              <span className="ui-note__body">No hay base de datos</span>
-                            </span>
-                          </li>
-                          <li className="ui-note">
-                            <span className="ui-note__ico">
-                              <Tick className="ui-icon" />
-                            </span>
-                            <span className="ui-note__text">
-                              <span className="ui-note__title">Log descartado</span>
-                              <span className="ui-note__body">Nada queda guardado</span>
-                            </span>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
+                  {/* this row's one loop; the hub beside it holds still */}
+                  <div className="dg" data-diagram="">
+                    <script type="application/json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LANES_DIAGRAM) }} />
                   </div>
                 </div>
               </article>
               <article className="card card--row card--open m-nolift span-6">
-                <h3>Corre en un contenedor en AWS</h3>
-                <p>
-                  Docker con Caddy, armado en CodeBuild y publicado en ECR. Corrió en EC2 en la antihackathon; hoy
-                  está dado de baja.
-                </p>
+                <h3>Se despliega como contenedor en AWS</h3>
+                <p>Docker con Caddy, armado en CodeBuild y publicado en ECR para correr en EC2.</p>
                 <div className="panel">
-                  <div className="dg" data-diagram="">
+                  <div className="dg" data-diagram="" data-dg-still="">
                     <script type="application/json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HUB_DIAGRAM) }} />
                   </div>
                 </div>
@@ -547,52 +201,26 @@ export default function Home() {
 
         <section className="section" id="veredicto" aria-labelledby="veredicto-h">
           <div className="wrap">
-            <div className="grid grid--top fill">
-              <div className="span-5 split-col">
-                <div className="section-head">
-                  <h2 id="veredicto-h">Un veredicto de humanidad que casi nunca llega</h2>
-                  <p>
-                    “Humano confirmado” existe, pero es raro a propósito. Esa es la moraleja: los algoritmos que deciden
-                    por vos tampoco te explican por qué.
-                  </p>
-                </div>
-                <div className="stats hd-stats split-col__end" data-moment="counter-rolls">
-                  <div className="stat">
-                    <p className="t-stat">10</p>
-                    <p className="t-small muted">pasos en cada sesión</p>
-                  </div>
-                  <div className="stat">
-                    <p className="t-stat">1/5</p>
-                    <p className="t-small muted">el sorteo para aprobar</p>
-                  </div>
-                  <div className="stat">
-                    <p className="t-stat">0</p>
-                    <p className="t-small muted">frames guardados</p>
-                  </div>
-                </div>
+            <div className="grid grid--top">
+              <div className="span-5 section-head">
+                <h2 id="veredicto-h">Un veredicto de humanidad que casi nunca llega</h2>
+                <p>
+                  “Humano confirmado” existe, pero es raro a propósito. Esa es la moraleja: los algoritmos que deciden
+                  por vos tampoco te explican por qué.
+                </p>
               </div>
-              <div
-                className="frame frame--lit frame--fill span-6 start-7 hd-verdict"
-                role="img"
-                aria-label="El veredicto de una sesión: el umbral de movimiento facial superado, el sorteo de 1 en 5 perdido y el resultado, humano no confirmado"
-              >
-                <div className="hd-note hd-note--verdict">
-                  <div className="hd-note__row">
-                    <h5>Veredicto</h5>
-                    <span className="hd-chip hd-chip--out">Humano no confirmado</span>
-                  </div>
-                  <div className="hd-note__line">
-                    <i>✓</i>
-                    <span>
-                      <b>Umbral de movimiento facial</b> superado
-                    </span>
-                  </div>
-                  <div className="hd-note__line">
-                    <i className="warn">!</i>
-                    <span>
-                      <b>Sorteo de 1 en 5</b> perdido
-                    </span>
-                  </div>
+              <div className="span-6 start-7 stats hd-stats" data-moment="counter-rolls">
+                <div className="stat">
+                  <p className="t-stat">10</p>
+                  <p className="t-small muted">pasos en cada sesión</p>
+                </div>
+                <div className="stat">
+                  <p className="t-stat">1/5</p>
+                  <p className="t-small muted">el sorteo para aprobar</p>
+                </div>
+                <div className="stat">
+                  <p className="t-stat">0</p>
+                  <p className="t-small muted">frames guardados</p>
                 </div>
               </div>
             </div>
@@ -604,8 +232,9 @@ export default function Home() {
             <div className="section-head">
               <h2 id="stack-h">HumanDetector, hecho con Next.js y Python</h2>
               <p>
-                El frontend es un export estático y el backend corre en un contenedor. Un WebSocket los une; el estado
-                vive solo mientras dura tu conexión.
+                El frontend es un export estático y el backend corre en un contenedor. Por un WebSocket el navegador
+                manda frames JPEG y recibe la instrucción, el veredicto, la malla facial y el log de sospechas; el
+                estado vive solo mientras dura tu conexión.
               </p>
             </div>
             <div className="ic-grid ic-grid--mosaic hd-tools fill" role="img" aria-label={`El stack de HumanDetector: ${STACK.map((t) => t.name).join(', ')}`}>
@@ -652,7 +281,7 @@ export default function Home() {
                 <h3>Sesión</h3>
                 <ul>
                   <li>
-                    <a href="#sesion">Los 10 pasos</a>
+                    <a href="#funciona">Los 10 pasos</a>
                   </li>
                   <li>
                     <a href="#veredicto">El veredicto</a>
