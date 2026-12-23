@@ -13,7 +13,7 @@ Single source of truth for humans and AI agents working on this repo. Moved here
 
 Landing estática de portfolio para **HumanDetector** (repo aparte,
 `LorenGrz/HumanDetector`): una instalación satírica de "verificación de
-humanidad" que pide gestos reales por cámara (MediaPipe) y casi nunca
+humanidad" que pide gestos reales por cámara (MediaPipe) y nunca
 aprueba. Este repo **no tiene lógica propia** — solo enlaza a la app real y
 al repositorio. Next.js 16 con `output: 'export'`, deploy automático a
 GitHub Pages en cada push a `master`
@@ -42,8 +42,9 @@ captura `public/verify.png` y la acción principal "Ver el código" (al repo).
   `LorenGrz/HumanDetector`: los pasos de `frontend/components/`
   (`WelcomeScreen`, `VerifierPanel`, `RevealScreen`, `VerifierApp`) y las
   tarjetas y la línea del hero de `backend/challenge.py` (10 pasos, 3 de 7
-  tipos de gesto reales, reloj de 9 s a 4 s, sorteo de 1 en 5, 15
-  acusaciones); el intervalo de sospechas de `backend/main.py`. Sin
+  tipos de gesto reales, reloj de 9 s a 4 s, 15 acusaciones). El código puede
+  aprobar 1 de cada 5 veces con movimiento suficiente, pero Loren eligió
+  (2026-12-22) que la página diga "nunca aprueba", como el README de la app; el intervalo de sospechas de `backend/main.py`. Sin
   maquetas de la UI, diagramas, stack, cifras ni métricas inventadas. La
   app no está online (`lorengrz.github.io/HumanDetector/` da 404), por eso
   la acción principal es el repo.

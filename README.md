@@ -2,7 +2,7 @@
 
 Sitio estático de portfolio para [HumanDetector](https://github.com/LorenGrz/HumanDetector) —
 instalación satírica de "verificación de humanidad" con detección real de gestos por cámara
-(MediaPipe) que escala los pedidos hasta lo imposible y casi nunca aprueba.
+(MediaPipe) que escala los pedidos hasta lo imposible y nunca aprueba.
 
 No tiene servidor ni llamadas a API propias; solo enlaza a la app real y al repositorio.
 

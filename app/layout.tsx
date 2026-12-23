@@ -8,7 +8,7 @@ import './globals.css';
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
 
-const title = 'HumanDetector: un verificador de humanidad que casi nunca aprueba';
+const title = 'HumanDetector: un verificador de humanidad que nunca aprueba';
 const description =
   'Instalación satírica para una antihackathon: pide gestos frente a la cámara, los mide con MediaPipe y en cada uno de sus 10 pasos exige algo más difícil.';
 const shareImage = `${SITE_URL}share.jpg`;

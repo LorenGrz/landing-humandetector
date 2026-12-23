@@ -16,7 +16,7 @@ const STEPS = [
   },
   {
     title: 'Recibí el veredicto',
-    body: 'Casi siempre es una acusación y la moraleja: el acceso queda restringido, pendiente de una revisión que nunca va a llegar.',
+    body: 'Es una acusación y la moraleja: el acceso queda restringido, pendiente de una revisión que nunca va a llegar.',
   },
 ];
 
@@ -78,7 +78,7 @@ export default function Home() {
             <div className="hero-text flex flex-col items-start gap-6">
               <p className="font-mono text-xs tracking-widest text-accent">HUMAN PROTOCOL</p>
               <h1 id="hero-h" className="text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[1.04] tracking-tight">
-                Verificador de humanidad <span className="text-accent">que casi nunca aprueba</span>
+                Verificador de humanidad <span className="text-accent">que nunca aprueba</span>
               </h1>
               <p className="max-w-xl text-lg leading-relaxed text-foreground/80">
                 Una instalación satírica para una antihackathon: te pide gestos frente a la cámara, los mide con
@@ -86,7 +86,7 @@ export default function Home() {
               </p>
               <CodeButton />
               <p className="text-sm text-muted">
-                Son 10 pasos. Para salir humano hay que moverse a tiempo y ganar un sorteo de 1 en 5.
+                Son 10 pasos, cada uno más difícil que el anterior.
               </p>
             </div>
             <Shot
