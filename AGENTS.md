@@ -23,76 +23,52 @@ Repo hermano del mismo patrón (landing estática + app aparte): también hay
 `landing-booklibre`, `landing-frauddetector`, `landing-prioria`,
 `landing-serverlessscanner`, `landing-studyquest`.
 
-## Diseño (taste-skill, 2026-12-15)
+## Diseño (molde de la landing de truco, 2026-12-22)
 
-Rediseño completo con la skill `design-taste-frontend` (tasteskill 2.5),
-rama `feat/taste-redesign`. Se mantienen la marca (nombre, logo de huella
-`fingerprint` y colores: fondo `#0a0a0a`, superficie `#141414`, tinta
-`#f2f2f2`, verde `#00ff66`, gris `#8a8a8a`), la captura `public/verify.png`,
-los hechos del copy y los links (repo de GitHub y el mail).
+A pedido de Loren (2026-12-22: la versión con taste-skill "no tiene
+sentido"; la quiere "como la de truco, así bien sencilla"), la página sigue
+el molde de `landing-anotadortruco`: rama `feat/landing-sencilla`. Se
+mantienen el logo de huella (`components/Logo.tsx`, `FingerprintMark`), la
+captura `public/verify.png` y la acción principal "Ver el código" (al repo).
 
-- **Kind:** software (`data-type`, `page-type` y `site-kind` = software).
-- **Deal:** hero `collage` (la captura real cortada por el marco sobre el
-  fondo `sage`), nav `nav-mega` (un menú chico de columnas), close `close-type`, footer
-  `footer-dark`, ritmo `space`, botones `solid`, tipografía `urbanist`
-  (Urbanist + DM Mono), radio `soft`, sin efecto shader. Paleta: los colores
-  de la marca vía `start.mjs brand` (no se repartió paleta). El momento es
-  `counter-rolls` en la fila de cifras de `#veredicto` (10 pasos, 1/5, 0
-  frames). La marca `stack` que salió en el reparto se reemplazó por el logo
-  propio.
-- **Secciones:** hero, `#funciona` (una fila: diagrama `lanes` del plan de
-  10 pasos, que es el loop, y diagrama `hub` del contenedor en AWS, quieto con
-  `data-dg-still`), `#veredicto` (statement + cifras), `#stack` (mosaico de
-  íconos reales) y `footer.closing`. En el teléfono hay `nav.actionbar` con la
-  acción principal ("Ver el código", al repo).
-- **Solo contenido real (2026-12-16):** la página no lleva maquetas de la UI
-  de la app (fragmentos `data-ui` del kit, ventanas o tarjetas inventadas) ni
-  datos que el código de `LorenGrz/HumanDetector` no respalde. La única
-  captura es `public/verify.png`: pantalla real de la app en el paso 1 ("Abrí
-  la boca"), que ya estaba en el repo. La app no está online
-  (`lorengrz.github.io/HumanDetector/` da 404), así que no hay otras capturas.
-  Los dos diagramas solo nombran el flujo y el stack reales (`challenge.py`,
-  `backend/deploy/`). Pendiente: `public/share.jpg` (la `og:image`) es una
-  captura de la landing vieja y todavía muestra la tarjeta de pasos del hero;
-  hay que regenerarla desde un build.
-- **Cómo está armado:** el markup vive en `app/page.tsx` con las clases del
-  kit; el kit está copiado **sin cambios** en `public/assets/` y se carga como
-  archivos sueltos (nunca bundleado: el gate compara cada archivo con el de la
-  skill y falla si difiere). Los estilos van como `<link>` en `app/layout.tsx`;
-  los scripts del kit los agrega `components/KitScripts.tsx` **después** de la
-  hidratación de React (si corrieran antes, React encontraría otro DOM y lo
-  re-renderizaría, perdiendo lo que hizo el kit). El CSS propio y el `:root`
-  impreso por `start.mjs brand` están en `public/page.css`. Las rutas son
-  relativas (`assets/...`, `verify.png`): el export es una sola página en la
-  raíz del sitio, así que resuelven bajo el `basePath` de GitHub Pages y en
-  local. Tailwind se quitó (era un segundo sistema de estilos y su preflight
-  pisaba al kit).
-- **Íconos:** reales, de `icons.mjs` de la skill, en `public/assets/icons/`
-  (procedencia en `icons-credits.json`). Si se nombra un ícono nuevo en la
-  página (un `data-icon` o un nodo de diagrama), correr el scan de abajo.
-- **Copy:** reescrito con `copy.md`/`copy-voice.md` de la skill, mismos
-  hechos; no se agrega nada que no estuviera en la landing. El mail se enlaza
-  ("Escribime por mail") pero no se imprime (regla de la skill).
-
-### Volver a correr el gate
-
-Node 22 (como el CI) y Chrome/Edge. Desde la raíz del repo, con
-`S=~/.claude/skills/design-taste-frontend`:
-
-```bash
-npm run build                                   # siempre antes del gate: chequea el export
-node $S/scripts/icons.mjs scan out/index.html --out public/assets/icons --colour   # si cambió algún ícono, y rebuild
-node $S/scripts/copy-lint.mjs out/index.html --kind software
-node $S/scripts/gate.mjs --start out/index.html --root out --kind software \
-  --category "verificador de humanidad satírico con detección de gestos por cámara" --primary "Ver el código"
-node $S/scripts/gate.mjs out/index.html         # hasta GATE: PASS (3 rondas)
-```
-
-`.taste-skill/` (estado del gate, historiales del reparto, perfiles de
-Chrome) y `shots/` no se commitean (`.gitignore`). Un FAIL que se juzgue
-falso va a `.taste-skill/waivers.json` con su motivo.
+- **Secciones:** header (huella + nombre, que en el celular se oculta, y el
+  botón), hero (h1, bajada, botón, una línea de dato y `verify.png` en
+  `components/Shot.tsx`), `#como-funciona` ("Una verificación en 3 pasos":
+  lo que vive el visitante frente a la cámara), `#funciones` ("Lo que trae
+  HumanDetector", 4 tarjetas) y el cierre con footer en una pantalla
+  ("Proyecto de portfolio de Lorenzo Graizzaro." + "Ver el portfolio"). No
+  hay sección de capturas: `verify.png` es la única captura real.
+- **Solo contenido real:** cada dato sale del código de
+  `LorenGrz/HumanDetector`: los pasos de `frontend/components/`
+  (`WelcomeScreen`, `VerifierPanel`, `RevealScreen`, `VerifierApp`) y las
+  tarjetas y la línea del hero de `backend/challenge.py` (10 pasos, 3 de 7
+  tipos de gesto reales, reloj de 9 s a 4 s, sorteo de 1 en 5, 15
+  acusaciones); el intervalo de sospechas de `backend/main.py`. Sin
+  maquetas de la UI, diagramas, stack, cifras ni métricas inventadas. La
+  app no está online (`lorengrz.github.io/HumanDetector/` da 404), por eso
+  la acción principal es el repo.
+- **Estilos:** Tailwind CSS 3 (`tailwind.config.ts` con la paleta de
+  `frontend/app/globals.css` de la app: fondo `#0a0a0a`, superficie
+  `#141414`, tinta `#f2f2f2`, gris `#8a8a8a`, verde `#00ff66`, rojo
+  `#ff4d4d`) y las fuentes de la app con `next/font/google` (Geist y Geist
+  Mono). `app/globals.css` define los tokens que lee la capa de movimiento,
+  las secciones de una pantalla (`.section` con `--h`/`--hm`) y los botones
+  (píldoras en Geist Mono, como los de la app).
+- **Kit taste:** solo la capa de movimiento, `public/assets/motion/`
+  (copias sin tocar), cargada por `components/KitMotion.tsx` después de la
+  hidratación, y el script `ENTER` de `app/layout.tsx`. Nada más del kit.
+- **Rutas:** `basePath` solo bajo GitHub Actions (`next.config.js`, con
+  `env: { GITHUB_ACTIONS }`); todo archivo de `public/` se prefija con
+  `BASE` de `lib/base.ts`.
+- **Pendiente:** `public/share.jpg` (la `og:image`) es una captura de la
+  landing taste vieja, con una tarjeta de pasos que no es de la app; hay
+  que regenerarla desde un build de esta versión.
 
 ## Última revisión
+
+2026-12-22 — rehecha con el molde de la landing de truco a pedido de Loren
+(sección "Diseño"): se fueron el kit taste salvo la capa de movimiento,
+los diagramas, el stack, las cifras y el menú; vuelve Tailwind 3.
 
 2026-12-16 — solo contenido real: se quitaron la tarjeta de pasos del hero,
 la sección `#sesion` (ventana y terminal simuladas), el checklist y las

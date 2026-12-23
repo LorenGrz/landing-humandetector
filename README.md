@@ -10,7 +10,9 @@ No tiene servidor ni llamadas a API propias; solo enlaza a la app real y al repo
 
 - Next.js 16 (App Router, `output: 'export'`)
 - TypeScript
-- Diseño con [taste-skill](https://github.com/Leonxlnx/taste-skill) (su kit en `public/assets/`; ver "Diseño" en `AGENTS.md`)
+- Tailwind CSS 3, con la paleta y las fuentes (Geist) de la app
+- Mismo molde que la landing del anotador de truco; solo la capa de movimiento de
+  [taste-skill](https://github.com/Leonxlnx/taste-skill) en `public/assets/motion/` (ver "Diseño" en `AGENTS.md`)
 
 ## Desarrollo local
 
