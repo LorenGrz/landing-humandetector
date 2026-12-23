@@ -60,7 +60,7 @@ export default function Home() {
           </a>
           <span className="flex items-center gap-3 text-xl font-semibold">
             <FingerprintMark className="h-8 w-8 text-accent" />
-            HumanDetector
+            <span className="hidden sm:inline">HumanDetector</span>
           </span>
           <CodeButton />
         </div>
